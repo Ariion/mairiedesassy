@@ -29,6 +29,16 @@ Tant que le site n’est pas officiel, il est caché des moteurs de recherche et
 
 **Le jour de la mise en ligne officielle**, il faut faire deux choses : passer `MAQUETTE` à `false` (cela retire le bandeau, rétablit le plan du site et lève le noindex dans les pages), et supprimer le bloc `headers` de `vercel.json`.
 
+## Accès protégé (page « Site en maintenance »)
+
+`middleware.js` (Vercel Routing Middleware) remplace tout le site par `/maintenance/` pour les visiteurs non connectés : bloc de connexion, statut 401, non indexé.
+
+- **Activer** : dans Vercel › Settings › Environment Variables, créer `SITE_PASSWORD` (et, en option, `SITE_USER` pour imposer un identifiant), puis redéployer.
+- **Se déconnecter** : `/deconnexion/`.
+- **Changer le mot de passe** : modifier `SITE_PASSWORD` et redéployer. Les accès déjà ouverts sont alors révoqués.
+- **Rendre le site public** : supprimer `SITE_PASSWORD`, puis redéployer.
+- Le mot de passe n’est jamais dans le dépôt (public) ; le cookie d’accès n’en contient qu’une empreinte.
+
 ## Publier du contenu
 
 Tout le contenu éditable se trouve dans `src/content/`. Chaque fichier Markdown commence par un en-tête (frontmatter) :

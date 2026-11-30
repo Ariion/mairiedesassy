@@ -1,0 +1,77 @@
+---
+/**
+ * Page affichée à la place du site tant que l'accès est protégé
+ * (voir middleware.js à la racine du dépôt).
+ */
+import { Image } from 'astro:assets';
+import blason from '../assets/blason-sassy.webp';
+import { mairie } from '../data/site';
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Site en maintenance · Commune de Sassy</title>
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #f0f0f1; color: #3c434a; font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif; }
+    .login { width: 340px; max-width: calc(100% - 32px); margin: 0 auto; padding: 6vh 0 40px; }
+    .logo { display: flex; justify-content: center; margin-bottom: 22px; }
+    .logo img { width: 74px; height: auto; }
+    .message { background: #fff; border-left: 4px solid #2a7a3b; box-shadow: 0 1px 1px rgb(0 0 0 / .04); padding: 12px 14px; margin-bottom: 20px; font-size: 13px; }
+    .message strong { display: block; font-size: 14px; color: #1d2327; margin-bottom: 4px; }
+    .erreur { border-left-color: #d63638; display: none; }
+    .erreur.visible { display: block; }
+    form { background: #fff; border: 1px solid #c3c4c7; box-shadow: 0 1px 3px rgb(0 0 0 / .04); padding: 26px 24px 34px; }
+    label { display: block; font-size: 14px; margin-bottom: 3px; }
+    input[type=text], input[type=password] { width: 100%; font-size: 24px; line-height: 1.33; padding: 3px 5px; margin: 2px 0 16px; border: 1px solid #8c8f94; border-radius: 4px; background: #fff; color: #2c3338; }
+    input[type=text]:focus, input[type=password]:focus { border-color: #2a7a3b; box-shadow: 0 0 0 1px #2a7a3b; outline: 2px solid transparent; }
+    .bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .souvenir { display: flex; align-items: center; gap: 6px; font-size: 13px; margin: 0; cursor: pointer; }
+    button { background: #2a7a3b; border: 1px solid #2a7a3b; border-radius: 3px; color: #fff; font-size: 13px; line-height: 2.15; min-height: 32px; padding: 0 12px; cursor: pointer; }
+    button:hover { background: #1b4d2c; border-color: #1b4d2c; }
+    button:focus-visible { box-shadow: 0 0 0 1px #fff, 0 0 0 3px #2a7a3b; outline: none; }
+    .liens { padding: 0 24px; margin: 24px 0 0; font-size: 13px; }
+    .liens a { color: #50575e; text-decoration: none; }
+    .liens a:hover { color: #2a7a3b; }
+    .liens p { margin: 0 0 8px; }
+    .liens a { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="login">
+    <div class="logo"><Image src={blason} alt="Commune de Sassy" width={148} height={163} /></div>
+
+    <div class="message" role="status">
+      <strong>Site en maintenance</strong>
+      Le site de la commune de Sassy est en cours de préparation. Merci de revenir un peu plus tard.
+    </div>
+    <div class="message erreur" id="erreur" role="alert">
+      <strong>Erreur</strong>
+      L’identifiant ou le mot de passe est incorrect.
+    </div>
+
+    <form method="post" action="/acces/">
+      <label for="log">Identifiant</label>
+      <input type="text" name="log" id="log" autocomplete="username" autocapitalize="off" spellcheck="false" required />
+      <label for="pwd">Mot de passe</label>
+      <input type="password" name="pwd" id="pwd" autocomplete="current-password" required />
+      <div class="bas">
+        <label class="souvenir"><input type="checkbox" name="rememberme" value="1" /> Se souvenir de moi</label>
+        <button type="submit">Se connecter</button>
+      </div>
+    </form>
+
+    <div class="liens">
+      <p>Une démarche ? Contactez la mairie au <a href={mairie.telephoneHref}>{mairie.telephone}</a>.</p>
+      <p><a href={`mailto:${mairie.email}`}>{mairie.email}</a></p>
+    </div>
+  </main>
+  <script is:inline>
+    if (new URLSearchParams(location.search).has('erreur')) document.getElementById('erreur').classList.add('visible');
+  </script>
+</body>
+</html>
