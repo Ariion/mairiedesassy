@@ -1,16 +1,15 @@
 /**
  * Accès protégé au site (Vercel Routing Middleware).
  *
- * Tant que la variable d'environnement SITE_PASSWORD est définie dans Vercel,
- * toute visite sans cookie d'accès reçoit la page /maintenance/ (statut 401,
- * non indexée). Le formulaire de cette page envoie l'identifiant et le mot de
+ * Le site est FERMÉ par défaut : toute visite sans cookie d'accès reçoit la
+ * page /maintenance/ (statut 401, non indexée). Sans SITE_PASSWORD, personne
+ * ne peut se connecter, mais le site reste fermé. Le formulaire de cette page envoie l'identifiant et le mot de
  * passe à /acces/, qui pose un cookie et renvoie vers l'accueil.
  *
  * Variables (Vercel › Settings › Environment Variables) :
- *   SITE_PASSWORD  mot de passe d'accès (obligatoire pour ouvrir le site)
+ *   SITE_PASSWORD  mot de passe d'accès (sans lui, aucune connexion possible)
  *   SITE_USER      identifiant attendu (facultatif : sinon, tout identifiant)
- *
- * Pour rendre le site public : supprimer SITE_PASSWORD (ou ce fichier).
+ *   SITE_PUBLIC    mettre à 1 pour ouvrir le site à tous (mise en ligne officielle)
  * Le mot de passe n'est jamais écrit dans le dépôt, qui est public.
  */
 export const config = {
@@ -39,8 +38,8 @@ function rediriger(url, extra = {}) {
 }
 
 export default async function middleware(request) {
-  const motDePasse = process.env.SITE_PASSWORD;
-  if (!motDePasse) return; // accès libre : aucune protection configurée
+  if (process.env.SITE_PUBLIC === '1') return; // site ouvert à tous
+  const motDePasse = process.env.SITE_PASSWORD || '';
 
   const { pathname } = new URL(request.url);
 
@@ -50,7 +49,7 @@ export default async function middleware(request) {
     const identifiant = String(form?.get('log') ?? '').trim().toLowerCase();
     const saisi = String(form?.get('pwd') ?? '');
     const attendu = (process.env.SITE_USER || '').trim().toLowerCase();
-    if (saisi === motDePasse && (!attendu || identifiant === attendu)) {
+    if (motDePasse && saisi === motDePasse && (!attendu || identifiant === attendu)) {
       const duree = form.get('rememberme') ? '; Max-Age=2592000' : '';
       return rediriger('/', {
         'Set-Cookie': `${COOKIE}=${await jeton(motDePasse)}; Path=/; HttpOnly; Secure; SameSite=Lax${duree}`,
@@ -63,7 +62,7 @@ export default async function middleware(request) {
     return rediriger(MAINTENANCE, { 'Set-Cookie': `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
   }
 
-  if (lireCookie(request, COOKIE) === (await jeton(motDePasse))) return; // accès autorisé
+  if (motDePasse && lireCookie(request, COOKIE) === (await jeton(motDePasse))) return; // accès autorisé
 
   const page = await fetch(new URL(MAINTENANCE, request.url));
   return new Response(page.body, {

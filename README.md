@@ -33,10 +33,11 @@ Tant que le site n’est pas officiel, il est caché des moteurs de recherche et
 
 `middleware.js` (Vercel Routing Middleware) remplace tout le site par `/maintenance/` pour les visiteurs non connectés : bloc de connexion, statut 401, non indexé.
 
-- **Activer** : dans Vercel › Settings › Environment Variables, créer `SITE_PASSWORD` (et, en option, `SITE_USER` pour imposer un identifiant), puis redéployer.
+- **Fermé par défaut** : même sans configuration, le site affiche la page de maintenance.
+- **Pouvoir se connecter** : dans Vercel › Settings › Environment Variables, créer `SITE_PASSWORD` (et, en option, `SITE_USER` pour imposer un identifiant), puis redéployer.
 - **Se déconnecter** : `/deconnexion/`.
 - **Changer le mot de passe** : modifier `SITE_PASSWORD` et redéployer. Les accès déjà ouverts sont alors révoqués.
-- **Rendre le site public** : supprimer `SITE_PASSWORD`, puis redéployer.
+- **Rendre le site public** : créer `SITE_PUBLIC` = `1`, puis redéployer (ou supprimer `middleware.js`).
 - Le mot de passe n’est jamais dans le dépôt (public) ; le cookie d’accès n’en contient qu’une empreinte.
 
 ## Publier du contenu
