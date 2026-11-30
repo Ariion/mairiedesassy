@@ -19,6 +19,16 @@ Le site est publié sur **https://mairiedesassy.vercel.app/**. Vercel reconstrui
 - Nom de domaine (ex. `www.sassy.fr`) : l’ajouter dans Vercel → Settings → Domains, puis définir la variable d’environnement `SITE_URL=https://www.sassy.fr`.
 - Agenda : la liste « À venir » est calculée au moment du build. Pour la tenir à jour sans publier, créer un *Deploy Hook* dans Vercel et l’appeler une fois par jour (cron).
 
+## Site de démonstration (non indexé)
+
+Tant que le site n’est pas officiel, il est caché des moteurs de recherche et affiche un bandeau « Maquette de démonstration » :
+
+- balise `<meta name="robots" content="noindex…">` sur chaque page, pilotée par `MAQUETTE` dans `src/data/site.ts` ;
+- en-tête HTTP `X-Robots-Tag: noindex` dans `vercel.json` ;
+- `public/robots.txt` laisse volontairement les robots lire les pages, sans quoi ils ne verraient pas la consigne « noindex ».
+
+**Le jour de la mise en ligne officielle**, il faut faire deux choses : passer `MAQUETTE` à `false` (cela retire le bandeau, rétablit le plan du site et lève le noindex dans les pages), et supprimer le bloc `headers` de `vercel.json`.
+
 ## Publier du contenu
 
 Tout le contenu éditable se trouve dans `src/content/`. Chaque fichier Markdown commence par un en-tête (frontmatter) :

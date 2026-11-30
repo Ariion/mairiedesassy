@@ -5,7 +5,7 @@ import { Image } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import Btn from '../components/Btn.astro';
 import blason from '../assets/blason-sassy.webp';
-import { mairie, nav } from '../data/site';
+import { MAQUETTE, mairie, nav } from '../data/site';
 import { url } from '../data/url';
 
 interface Props {
@@ -31,11 +31,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:locale" content="fr_FR" />
   <meta name="theme-color" content="#2a7a3b" />
   <link rel="icon" href={url('favicon.png')} type="image/png" />
-  <link rel="sitemap" href={url('sitemap-index.xml')} />
+  {MAQUETTE
+    ? <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    : <link rel="sitemap" href={url('sitemap-index.xml')} />}
   <slot name="head" />
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
+  {MAQUETTE && (
+    <div class="maquette-banner" role="note" data-pagefind-ignore>
+      <strong>Maquette de démonstration</strong> — ce site n’est pas le site officiel de la commune de Sassy. Pour toute démarche, contactez la mairie au {mairie.telephone}.
+    </div>
+  )}
 
   <header class="header">
     <nav class="nav wrap" aria-label="Navigation principale">

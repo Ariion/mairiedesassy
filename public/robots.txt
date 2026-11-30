@@ -1,0 +1,7 @@
+# Site de démonstration, non officiel.
+# Le robot peut lire les pages : c'est nécessaire pour qu'il voie la consigne
+# « noindex » (balise et en-tête HTTP) et retire le site de ses résultats.
+# Un « Disallow: / » l'empêcherait de la lire et laisserait les pages déjà
+# connues dans Google.
+User-agent: *
+Allow: /

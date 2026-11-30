@@ -1,4 +1,12 @@
 /** Données officielles de la commune, réutilisées dans tout le site. */
+/**
+ * Site de démonstration, non officiel : tant que c'est vrai, les moteurs de
+ * recherche reçoivent la consigne de ne pas l'indexer et un bandeau l'annonce.
+ * Le jour de la mise en ligne officielle : passer à false ET retirer l'en-tête
+ * X-Robots-Tag de vercel.json.
+ */
+export const MAQUETTE = true;
+
 export const mairie = {
   nom: 'Commune de Sassy',
   adresse: ['2, rue de la Forge', '14170 Sassy'],

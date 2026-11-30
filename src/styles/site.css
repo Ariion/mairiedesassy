@@ -460,3 +460,7 @@ textarea.input { min-height: 140px; resize: vertical; }
   .notice { grid-template-columns: 44px minmax(0, 1fr); }
   .notice .tag { grid-column: 2; justify-self: start; }
 }
+
+/* Bandeau « maquette » (voir MAQUETTE dans src/data/site.ts) */
+.maquette-banner { background: var(--gold); color: var(--ink); font-size: 14px; line-height: 1.45; text-align: center; padding: 8px var(--gutter); }
+.maquette-banner strong { font-weight: 700; }
